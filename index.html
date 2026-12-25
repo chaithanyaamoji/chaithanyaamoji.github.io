@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chaithanya Amoji</title>
-<meta name="claude:search" content="Luxury 3D portfolio of Chaithanya Amoji, sound healing practitioner and Vasthu consultant. Dark and gold, with a rotating 3D singing bowl, sand patterns that change with tones, a particle brain, an imagined aura, a guided breathing orb, what research says about effects on brain and body, Vasthu projects and a compass, event names and contact details.">
+<title>Chaithanya Amoji | Sound Healing and Vasthu Consultant</title>
+<meta name="description" content="Chaithanya Amoji is a sound healing practitioner with 5 years of experience and a Vasthu consultant. Sound healing sessions for companies, studios and communities, and Vasthu consultations.">
+<meta name="claude:search" content="Luxury 3D portfolio of Chaithanya Amoji, sound healing practitioner and Vasthu consultant. Dark and gold, with a rotating 3D singing bowl, sand patterns that change with tones, a feeling check-in with a particle brain, an imagined aura, a guided breathing orb, what research says about effects on brain and body, Vasthu projects and a compass, event names and contact details.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -74,12 +75,19 @@ section{padding-block:104px;text-align:center}
 .disc{--r:0deg;position:relative;width:280px;height:280px;border-radius:50%;border:2px solid var(--gold);background:repeating-conic-gradient(from -22.5deg,#2a2016 0 45deg,#1a1410 0 90deg);box-shadow:0 22px 0 -2px #5a4321,0 50px 60px #000c;transform:rotateX(52deg) rotateZ(var(--r));transition:transform 1s ease}
 .disc span{position:absolute;left:50%;top:50%;width:40px;margin:-14px 0 0 -20px;font:500 1.3rem var(--serif);color:var(--ivory);transform:rotate(var(--a)) translateY(-108px)}
 .disc i{position:absolute;inset:100px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbeac2,#b98c45 50%,#3a2810)}
+.check{max-width:520px;margin:0 auto;text-align:left}
+.check label{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.check output{font:500 1.6rem var(--serif);color:var(--gold)}
+.check input{width:100%;accent-color:var(--gold);height:32px}
+#report{white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;font:300 .95rem/1.7 var(--sans);max-width:520px;margin:28px auto;padding:22px;border:1px solid var(--hair);border-radius:6px;background:#151110;box-sizing:border-box}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:.8rem;color:var(--mute);margin:0 0 18px}.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#mc{margin-top:28px;margin-bottom:8px;height:clamp(280px,60vw,420px)}
 </style>
 </head>
 <body>
 
 <header class="hero"><div class="wrap">
-<nav><span>Chaithanya Amoji</span><div><a href="#about">About</a><a href="#see">See sound</a><a href="#brain">Brain</a><a href="#aura">Aura</a><a href="#breathe">Breathe</a><a href="#effects">Effects</a><a href="#vasthu">Vasthu</a><a href="#events">Events</a><a href="#contact">Contact</a></div></nav>
+<nav><span>Chaithanya Amoji</span><div><a href="#about">About</a><a href="#see">See sound</a><a href="#checkin">Check-in</a><a href="#aura">Aura</a><a href="#breathe">Breathe</a><a href="#effects">Effects</a><a href="#vasthu">Vasthu</a><a href="#events">Events</a><a href="#contact">Contact</a></div></nav>
 <canvas id="bowl" role="button" tabindex="0" aria-label="3D singing bowl. Press to strike, drag to turn."></canvas>
 <h1>Chaithanya Amoji</h1>
 <p class="sub">Sound healing practitioner · Vasthu consultant</p>
@@ -103,12 +111,22 @@ section{padding-block:104px;text-align:center}
 <div class="row" id="tones"></div>
 </div></section>
 
-<section id="brain" style="background:var(--panel)"><div class="wrap">
-<h2>The listening <em>brain</em></h2>
-<p class="lede" id="bnote">Choose a state and watch the rhythm change.</p>
-<canvas class="viz" id="bc" aria-label="Rotating particle brain with a wave below"></canvas>
-<div class="row" id="states"></div>
-<p class="note">An artistic picture of common brain wave ranges. It is not a scan or a measurement, and a session does not guarantee any state.</p>
+<section id="checkin"><div class="wrap">
+<h2>How are you <em>feeling</em>?</h2>
+<p class="lede">Slide to show how strongly you feel each one this week. This is a self check-in, not a test or a diagnosis. Nothing is saved on this website.</p>
+<div class="check">
+<label for="dep"><span>Depression (low mood)</span><output id="depv">0%</output></label><input type="range" id="dep" min="0" max="100" step="5" value="0">
+<label for="anx"><span>Anxiety</span><output id="anxv">0%</output></label><input type="range" id="anx" min="0" max="100" step="5" value="0">
+<label for="reg"><span>Regret</span><output id="regv">0%</output></label><input type="range" id="reg" min="0" max="100" step="5" value="0">
+</div>
+<canvas class="viz" id="mc" aria-label="Brain showing your check-in as coloured dots"></canvas>
+<p class="key"><span><i style="background:#4d94ff"></i>Depression</span><span><i style="background:#ff5252"></i>Anxiety</span><span><i style="background:#ffffff"></i>Regret</span><span><i style="background:#ffc53d"></i>Feel-good glow</span></p>
+<div class="row"><button class="btn on" id="bef">Before</button><button class="btn" id="aft">After sound healing</button></div>
+<p class="lede" id="mnote" aria-live="polite" style="margin:20px auto 0;min-height:6.8em"></p>
+<p class="note">An imagined picture to explain the idea, not a scan or a promised result. Studies have not shown that sound healing releases dopamine or removes depression, anxiety or regret.</p>
+<pre id="report" aria-live="polite"></pre>
+<div class="row"><a class="btn on" id="self" target="_blank" rel="noopener">Save to my WhatsApp</a><a class="btn" id="send" target="_blank" rel="noopener">Send to Chaithanya</a></div>
+<p class="note">For "Save to my WhatsApp", choose your own chat and press send. "Send to Chaithanya" shares your answers with me only when you press send.</p>
 </div></section>
 
 <section id="aura"><div class="wrap">
@@ -141,7 +159,7 @@ section{padding-block:104px;text-align:center}
 <p class="lede">I am a Vasthu consultant, taking my father's work forward.</p>
 <div class="legacy"><p class="sub">My father</p><h3>Ganesh Amoji</h3><p>International Vasthu consultant</p><b>10,000+</b><span>projects completed</span></div>
 <h3 class="head">My ongoing projects</h3>
-<div class="proj"><article class="card"><div>Meenakshi Towers<small>ABITS</small></div></article><article class="card"><div>Banodayas Crystal<small>Kompally</small></div></article></div>
+<div class="proj"><article class="card"><div>Meenakshi Towers<small>Abids</small></div></article><article class="card"><div>Banodayas Crystal<small>Kompally</small></div></article></div>
 <h3 class="head">The Vasthu compass</h3>
 <p class="lede" id="dnote">Choose a direction to see its traditional element.</p>
 <div class="stage3d"><div class="disc" id="disc"><span style="--a:0deg">N</span><span style="--a:45deg">NE</span><span style="--a:90deg">E</span><span style="--a:135deg">SE</span><span style="--a:180deg">S</span><span style="--a:225deg">SW</span><span style="--a:270deg">W</span><span style="--a:315deg">NW</span><i></i></div></div>
@@ -222,25 +240,49 @@ const setup=id=>{const c=$(id),g=c.getContext('2d'),o={c,g,on:false};new Interse
 o.fit=()=>{const d=Math.min(devicePixelRatio||1,2),W=c.clientWidth*d|0,H=c.clientHeight*d|0;if(c.width!==W||c.height!==H){c.width=W;c.height=H}g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';return[W,H,d]};return o};
 const proj=(q,yaw,W,cy,S)=>{const c=Math.cos(yaw),s=Math.sin(yaw),x=c*q[0]+s*q[2],z=c*q[2]-s*q[0],k=3.2/(3.2-z);return[W/2+x*S*k,cy-q[1]*S*k,k,z]};
 const picker=(box,list,fn)=>list.forEach((it,i)=>{const e=document.createElement('button');e.className='btn'+(i?'':' on');e.textContent=it[0];e.addEventListener('click',()=>{fn(it);ring(it[1],.14,4);document.querySelectorAll('#'+box+' .btn').forEach(x=>x.classList.toggle('on',x===e))});$(box).append(e)});
-const states=[['Busy',440,18,'#8fb8ff','Beta, about 13 to 30 Hz. Common when you are alert and thinking.'],['Relaxed',330,10,'#f0d49a','Alpha, about 8 to 13 Hz. Common when you rest with eyes closed.'],['Dreamy',220,6,'#c9a2ff','Theta, about 4 to 8 Hz. Common in drowsiness.'],['Deep rest',136,2,'#7fd6c2','Delta, about 0.5 to 4 Hz. Common in deep sleep.']];
-let st=states[0];const moods=[['Calm',220,'#6fb7ff','A cool, slow field.'],['Joy',440,'#ffc857','A warm, bright field.'],['Balance',330,'#72e0a8','An even, green field.'],['Stillness',136,'#b69cff','A soft violet field.']];let md=moods[0];
-picker('states',states,v=>{st=v;$('bnote').textContent=v[4]});picker('moods',moods,v=>{md=v;$('anote').textContent=v[3]});
-const B=setup('bc'),A=setup('ac');let ph=0,last=0;
-function frame(ms){const t=still?0:ms/1000,dt=still?0:Math.min((ms-last)/1000,.05);last=ms;ph+=dt*st[2]*.9;
-if(B.on){const[W,H,d]=B.fit(),g=B.g,S=Math.min(W*.4,H*.36),cy=H*.4;g.fillStyle=st[3];
-brain.forEach(q=>{const a=proj(q,t*.3+1.2,W,cy,S),wave=Math.max(0,Math.sin(q[2]*7-ph));g.globalAlpha=.18+.3*(a[3]+1)/2+.5*wave*wave*wave;g.fillRect(a[0],a[1],1.7*d*a[2],1.7*d*a[2])});
-g.globalAlpha=.9;g.strokeStyle=st[3];g.lineWidth=1.5*d;g.beginPath();for(let x=0;x<=W;x+=3*d){const u=x/W,y=H*.86+Math.sin(u*st[2]*9-ph)*H*.06*Math.sin(u*Math.PI);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+const moods=[['Calm',220,'#6fb7ff','A cool, slow field.'],['Joy',440,'#ffc857','A warm, bright field.'],['Balance',330,'#72e0a8','An even, green field.'],['Stillness',136,'#b69cff','A soft violet field.']];let md=moods[0];
+window.brainPts=brain;picker('moods',moods,v=>{md=v;$('anote').textContent=v[3]});
+const A=setup('ac');
+function frame(ms){const t=still?0:ms/1000;
 if(A.on){const[W,H,d]=A.fit(),g=A.g,S=Math.min(W*.38,H*.36),cy=H*.53,yaw=Math.sin(t*.35)*.6,br=1+.05*Math.sin(t*1.2);
 const gr=g.createRadialGradient(W/2,cy,0,W/2,cy,S*1.55);gr.addColorStop(0,md[2]+'55');gr.addColorStop(1,md[2]+'00');g.fillStyle=gr;g.fillRect(0,0,W,H);
 g.fillStyle=md[2];field.forEach(f=>{const u=(f.r+t*.07*(.5+f.s))%1,r=(.75+u*.65)*br,a=proj([f.d[0]*r*.85,f.d[1]*r*1.05,f.d[2]*r*.85],t*.2,W,cy,S);g.globalAlpha=(1-u)*.7;g.fillRect(a[0],a[1],2.2*d*a[2],2.2*d*a[2])});
 g.fillStyle='#fff1d0';fig.forEach(q=>{const a=proj(q,yaw,W,cy,S);g.globalAlpha=.2+.35*(a[3]+.6);g.fillRect(a[0],a[1],1.6*d*a[2],1.6*d*a[2])})}
 g_reset();requestAnimationFrame(frame)}
-function g_reset(){B.g.globalAlpha=A.g.globalAlpha=1}
+function g_reset(){A.g.globalAlpha=1}
 requestAnimationFrame(frame)})();
 
 /* vasthu compass */
 (()=>{const D=[['North','Water. Associated with wealth and opportunity.'],['North East','Water. Considered the most sacred corner, suited to prayer and quiet.'],['East','Air and sunrise. Associated with health and new beginnings.'],['South East','Fire. The traditional place for the kitchen.'],['South','Fire and earth. Associated with strength, often kept heavier.'],['South West','Earth. Associated with stability, suited to the main bedroom.'],['West','Space. Associated with gains and fulfilment.'],['North West','Air. Associated with movement and relationships.']];
 D.forEach(([n,t],i)=>{const e=document.createElement('button');e.className='btn';e.textContent=n;e.addEventListener('click',()=>{$('disc').style.setProperty('--r',-i*45+'deg');$('dnote').textContent=n+': '+t;document.querySelectorAll('#dirs .btn').forEach(x=>x.classList.toggle('on',x===e))});$('dirs').append(e)})})();
+
+/* feeling check-in */
+(()=>{const ids=['dep','anx','reg'];function make(){const[d,a,r]=ids.map(k=>{const v=+$(k).value;$(k+'v').textContent=v+'%';return v}),high=d>=70||a>=70;
+let t='My feeling check-in\nDepression (low mood): '+d+'%\nAnxiety: '+a+'%\nRegret: '+r+'%\n\n';
+if(high)t+='Your feelings are strong and you deserve proper support. Please speak to a doctor or counsellor soon. In India you can call Tele-MANAS free on 14416. If you are in immediate danger, call 112.\n\nA sound healing session can be a calm space alongside that care, not in place of it.';
+else if(Math.max(d,a,r)>=30)t+='A sound healing session with Chaithanya Amoji may give you a quiet space to slow down and relax.';
+else t+='You seem fairly steady. A sound healing session with Chaithanya Amoji can be a nice pause to rest and recharge.';
+t+='\n\nThis is a self check-in, not a diagnosis.\nBook: +91 99595 53790';
+$('report').textContent=t;const q=encodeURIComponent(t);$('self').href='https://wa.me/?text='+q;$('send').href='https://wa.me/919959553790?text='+q}
+ids.forEach(k=>$(k).addEventListener('input',make));make()})();
+
+/* mood brain: coloured dots from the sliders, then a golden glow */
+(()=>{const c=$('mc'),g=c.getContext('2d'),P=window.brainPts.filter((q,i)=>i<2600),R=Math.random;
+const order=P.map((q,i)=>i).sort(()=>R()-.5);let to=0,k=0,last=0,on=false;
+new IntersectionObserver(e=>on=e[0].isIntersecting).observe(c);
+function say(){const any=+$('dep').value+ +$('anx').value+ +$('reg').value;$('mnote').textContent=to?'After sound healing, many people report feeling calmer, lighter and more rested. The golden glow shows that happy, peaceful feeling. It differs for everyone, and strong feelings need care from a doctor or counsellor.':any?'Before: each coloured dot shows what you marked on the sliders. Tap "After sound healing".':'Move the sliders above and watch the colours appear.'}
+function set(v){to=v;$('aft').classList.toggle('on',!!v);$('bef').classList.toggle('on',!v);if(still)k=v;say()}
+$('bef').addEventListener('click',()=>set(0));$('aft').addEventListener('click',()=>{set(1);ring(220,.16,6)});
+['dep','anx','reg'].forEach(id=>$(id).addEventListener('input',()=>set(0)));set(0);
+(function frame(ms=0){const dt=Math.min((ms-last)/1000,.05);last=ms;k+=Math.max(-dt/1.5,Math.min(dt/6,to-k));
+if(on){const d=Math.min(devicePixelRatio||1,2),W=c.clientWidth*d|0,H=c.clientHeight*d|0;if(c.width!==W||c.height!==H){c.width=W;c.height=H}
+g.clearRect(0,0,W,H);const S=Math.min(W*.42,H*.46),t=still?0:ms/1000,yaw=t*.35+1.2,cs=Math.cos(yaw),sn=Math.sin(yaw);
+const dot=(q,col,al,r)=>{const x=cs*q[0]+sn*q[2],z=cs*q[2]-sn*q[0],f=3.2/(3.2-z);g.globalAlpha=al;g.fillStyle=col;g.fillRect(W/2+x*S*f,H*.45-q[1]*S*f,r*d*f,r*d*f)};
+P.forEach(q=>dot(q,'#8d8175',.35,1.5));
+let n=0;[['dep','#4d94ff'],['anx','#ff5252'],['reg','#ffffff']].forEach(([id,col])=>{const count=+$(id).value*4;for(let j=0;j<count;j++,n++){const i=order[n%order.length],left=(i*.618)%1;if(left>k)dot(P[i],col,.95,2.8)}});
+const gold=Math.floor(k*700);for(let j=0;j<gold;j++){const q=P[order[(j*3+1)%order.length]],u=j%4?0:(t*.35+j*.137)%1,m=1+u*.45;dot([q[0]*m,q[1]*m,q[2]*m],'#ffc53d',(1-u)*(.65+.35*Math.sin(t*3+j)),j%4?2.4:3)}
+g.globalAlpha=1}
+requestAnimationFrame(frame)})()})();
 
 /* breathing */
 (()=>{const b=$('go'),o=$('orb'),p=$('phase');let ids=[];
